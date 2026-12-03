@@ -1,0 +1,8 @@
+{
+  "name": "Gigs — ECO AI Skills & Employment Ecosystem",
+  "description": "AI-powered skills development, employment, freelancing, and EcoCash income-generation ecosystem for Zimbabwe and Africa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fresh Green Hustle — Zimbabwe freelance marketplace design system */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 45% 11%;            /* deep navy text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 45% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 45% 11%;
+
+    /* Primary = vibrant mint */
+    --primary: 165 65% 50%;
+    --primary-foreground: 210 45% 11%;
+    --primary-glow: 165 75% 65%;
+
+    /* Secondary = forest green */
+    --secondary: 158 50% 18%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 30% 96%;
+    --muted-foreground: 210 15% 45%;
+
+    --accent: 165 70% 92%;
+    --accent-foreground: 158 50% 18%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 25% 90%;
+    --input: 210 25% 90%;
+    --ring: 165 65% 50%;
+
+    /* Brand surfaces */
+    --navy: 210 50% 10%;
+    --navy-foreground: 0 0% 100%;
+    --forest: 158 50% 18%;
+    --mint: 165 65% 50%;
+
+    --radius: 0.75rem;
+
+    --gradient-hero: linear-gradient(135deg, hsl(210 50% 10%) 0%, hsl(158 50% 18%) 100%);
+    --gradient-mint: linear-gradient(135deg, hsl(165 65% 50%) 0%, hsl(165 75% 65%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 30% 98%) 100%);
+
+    --shadow-soft: 0 2px 8px -2px hsl(210 50% 10% / 0.06);
+    --shadow-card: 0 8px 24px -8px hsl(210 50% 10% / 0.10);
+    --shadow-glow: 0 12px 40px -12px hsl(165 65% 50% / 0.45);
+
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 50% 8%;
+    --foreground: 0 0% 98%;
+    --card: 210 45% 11%;
+    --card-foreground: 0 0% 98%;
+    --popover: 210 45% 11%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 165 65% 50%;
+    --primary-foreground: 210 45% 11%;
+    --secondary: 158 40% 25%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 210 35% 15%;
+    --muted-foreground: 210 15% 65%;
+    --accent: 158 40% 20%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 30% 18%;
+    --input: 210 30% 18%;
+    --ring: 165 65% 50%;
+
+    /* Brand surfaces remapped for dark mode so text-navy stays legible */
+    --navy: 0 0% 98%;
+    --navy-foreground: 210 50% 10%;
+    --forest: 165 70% 70%;
+    --mint: 165 65% 55%;
+
+    --gradient-card: linear-gradient(180deg, hsl(210 45% 12%) 0%, hsl(210 45% 9%) 100%);
+    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.4);
+    --shadow-card: 0 8px 24px -8px hsl(0 0% 0% / 0.5);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { font-family: 'DM Sans', system-ui, sans-serif; }
+  body { @apply bg-background text-foreground antialiased; }
+  h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', system-ui, sans-serif; @apply tracking-tight; }
+}
+
+@layer utilities {
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-mint { background: var(--gradient-mint); }
+  .bg-gradient-card { background: var(--gradient-card); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .transition-smooth { transition: var(--transition-smooth); }
+
+  /* Dark navy hero with animated mint glow orbs */
+  .bg-hero-aurora {
+    background:
+      radial-gradient(ellipse 80% 60% at 15% 20%, hsl(165 75% 50% / 0.35), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 85% 75%, hsl(165 80% 55% / 0.28), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 50%, hsl(210 60% 25% / 0.5), transparent 70%),
+      linear-gradient(135deg, hsl(210 55% 8%) 0%, hsl(210 50% 12%) 60%, hsl(158 50% 14%) 100%);
+    position: relative;
+  }
+  .bg-hero-aurora::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, hsl(0 0% 100% / 0.06) 1px, transparent 0);
+    background-size: 32px 32px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  /* Subtle mint glow accent for cards/sections on light pages */
+  .bg-mint-glow {
+    background:
+      radial-gradient(ellipse 50% 40% at 0% 0%, hsl(165 75% 65% / 0.12), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 100% 100%, hsl(165 80% 55% / 0.10), transparent 60%),
+      hsl(var(--background));
+  }
+
+  @keyframes aurora-pulse {
+    0%, 100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    50% { opacity: 0.85; transform: translate(2%, -1%) scale(1.05); }
+  }
+  .animate-aurora { animation: aurora-pulse 14s ease-in-out infinite; }
+}
